@@ -1,4 +1,5 @@
 # MCP Git Ingest
+[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/adhikasp/mcp-git-ingest)](https://archestra.ai/mcp-catalog/adhikasp__mcp-git-ingest)
 [![smithery badge](https://smithery.ai/badge/mcp-git-ingest)](https://smithery.ai/server/mcp-git-ingest)
 
 A Model Context Protocol (MCP) server that helps read GitHub repository structure and important files.
