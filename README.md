@@ -109,3 +109,7 @@ The code is a robust, flexible tool for programmatically exploring and reading G
 Would you like me to elaborate on any specific aspect of the implementation?
 ```
 
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/adhikasp-mcp-git-ingest).
+
