@@ -20,6 +20,20 @@ Inspired by [gitingest](https://gitingest.com/).
 }
 ```
 
+## Security
+
+`git_read_important_files` only reads files inside the clone it just made:
+
+- absolute paths and `..` segments are rejected;
+- the path is resolved with symlinks followed (`realpath`), and must stay inside the repository, so a symlinked `README.md -> ~/.ssh/id_ed25519` in a cloned repo is refused too;
+- `.git/` is off limits (the clone URL can carry credentials);
+- a single file is capped at 512 KiB (`MCP_GIT_INGEST_MAX_FILE_BYTES` overrides);
+- `repo_url` must be `https://`, `ssh://` or scp-style `user@host:path` — `file://`, `ext::` and bare local paths are refused; set `MCP_GIT_INGEST_ALLOWED_HOSTS=github.com,gitlab.com` to restrict hosts.
+
+`git_directory_structure` never descends into symlinks (a repo could point one at `/`).
+
+Fixed in 0.1.1; thanks to Li-c-hui for the report (issue #19).
+
 ## Usage
 
 Using [mcp-client-cli](https://github.com/adhikasp/mcp-client-cli):

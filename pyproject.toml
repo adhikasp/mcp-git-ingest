@@ -1,6 +1,6 @@
 [project]
 name = "mcp-git-ingest"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP Git Ingest: GitHub repository analysis tools"
 authors = [
     {name = "Adhika Setya Pramudita", email = "adhika.setya.p@gmail.com"},
@@ -10,9 +10,12 @@ dependencies = [
     "gitpython",
     "uvicorn",
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 readme = "README.md"
 license = {text = "MIT"}
+
+[project.optional-dependencies]
+test = ["pytest"]
 
 [project.scripts]
 mcp-git-ingest = "mcp_git_ingest.main:mcp.run"
@@ -20,6 +23,9 @@ mcp-git-ingest = "mcp_git_ingest.main:mcp.run"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mcp_git_ingest"] 
