@@ -83,6 +83,10 @@ def resolve_repo_file(repo_root: Path, file_path: str) -> Path:
 
 def clone_repo(repo_url: str) -> str:
     """Clone a repository and return the path. If repository is already cloned in temp directory, reuse it."""
+    # Every tool reaches git through here, so validate here: a tool that
+    # forgets to call validate_repo_url itself must not reach git with a
+    # local path, file:// URL or a host outside the allowlist.
+    validate_repo_url(repo_url)
     # Create a deterministic directory name based on repo URL
     repo_hash = hashlib.sha256(repo_url.encode()).hexdigest()[:12]
     temp_dir = os.path.join(tempfile.gettempdir(), f"github_tools_{repo_hash}")

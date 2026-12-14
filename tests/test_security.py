@@ -148,3 +148,59 @@ def test_directory_tree_does_not_follow_symlinks(repo, tmp_path):
     tree = main.get_directory_tree(str(repo))
     assert "link" in tree
     assert "leak.txt" not in tree
+
+
+directory_structure = getattr(
+    main.git_directory_structure, "fn", main.git_directory_structure
+)
+
+
+@pytest.fixture()
+def no_clone(monkeypatch):
+    """Record any attempt to reach git; the URL checks must stop it first."""
+    called = []
+
+    def fake_clone_from(url, to_path, *args, **kwargs):
+        called.append(url)
+        raise AssertionError(f"git clone reached for {url!r}")
+
+    monkeypatch.setattr(main.git.Repo, "clone_from", fake_clone_from)
+    return called
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/etc",
+        "./repo",
+        "file:///etc",
+        "file:///home/adhikasp/pi-life",
+        "ext::sh -c id",
+        "-oProxyCommand=id",
+    ],
+)
+def test_clone_repo_refuses_unsafe_urls(no_clone, url):
+    with pytest.raises(ValueError):
+        main.clone_repo(url)
+    assert no_clone == []
+
+
+@pytest.mark.parametrize("url", ["/etc", "file:///etc", "ext::sh -c id"])
+def test_directory_structure_refuses_unsafe_urls(no_clone, url):
+    out = directory_structure(url)
+    assert out.startswith("Error:")
+    assert no_clone == []
+
+
+def test_directory_structure_honours_host_allowlist(no_clone, monkeypatch):
+    monkeypatch.setattr(main, "ALLOWED_HOSTS", {"github.com"})
+    out = directory_structure("https://gitlab.com/a/b")
+    assert "not in MCP_GIT_INGEST_ALLOWED_HOSTS" in out
+    assert no_clone == []
+
+
+def test_directory_structure_lists_an_allowed_repo(repo, monkeypatch):
+    monkeypatch.setattr(main, "clone_repo", lambda url: str(repo))
+    out = directory_structure("https://github.com/a/b")
+    assert "README.md" in out
+    assert "mod.py" in out

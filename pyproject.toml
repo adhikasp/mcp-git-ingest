@@ -1,6 +1,6 @@
 [project]
 name = "mcp-git-ingest"
-version = "0.1.1"
+version = "0.1.2"
 description = "MCP Git Ingest: GitHub repository analysis tools"
 authors = [
     {name = "Adhika Setya Pramudita", email = "adhika.setya.p@gmail.com"},
